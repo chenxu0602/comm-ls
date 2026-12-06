@@ -210,6 +210,7 @@ def validate_config(config: dict[str, SleeveConfig]) -> None:
             "service_asymmetric_z",
             "service_volatility_hysteresis",
             "cro_precomputed",
+            "crp_precomputed",
             "refiner_slow_precomputed",
             "re_c03_precomputed",
             "chemical_lp_precomputed",
@@ -482,7 +483,7 @@ def signal_from_features(features: pd.DataFrame, cfg: SleeveConfig) -> pd.Series
         raise KeyError(f"Missing features for {cfg.signal_rule}: {missing}")
     if cfg.signal_rule == "hysteresis":
         return hysteresis_signal(features[cfg.feature], cfg)
-    if cfg.signal_rule in {"cro_precomputed", "refiner_slow_precomputed", "re_c03_precomputed", "chemical_lp_precomputed"}:
+    if cfg.signal_rule in {"cro_precomputed", "crp_precomputed", "refiner_slow_precomputed", "re_c03_precomputed", "chemical_lp_precomputed"}:
         return features[cfg.feature].fillna(0)
     if cfg.signal_rule == "asymmetric_hysteresis":
         return asymmetric_hysteresis_signal(features[cfg.feature], cfg)

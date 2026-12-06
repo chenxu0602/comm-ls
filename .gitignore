@@ -186,3 +186,12 @@ tests/
 *.txt
 
 sim_results*
+
+# Keep executor safety tests in Git; other private test artifacts stay ignored.
+!tests/
+tests/*
+!tests/test_execution_offline.py
+!tests/test_execution_ib_readonly.py
+!tests/test_execution_sim_orders.py
+!tests/test_execution_live_test_gate.py
+!tests/test_execution_live_probe.py

@@ -216,6 +216,12 @@ PAIR_ALIASES = {
 
 # Research-only stock pairs; basket alternatives also have single-name controls.
 _METAL_PAIRS = {
+    'cu1_vs_al': (('BHP',), ('RIO',), ('LME_CA','LME_AH'), 'copper_vs_aluminum'),
+    'cu2_vs_al': (('FCX',), ('RIO',), ('LME_CA','LME_AH'), 'copper_vs_aluminum'),
+    'gc_vs_si': (('FCX',), ('SCCO',), ('GC','SI'), 'gold_vs_silver'),
+    'cu1_vs_i1': (('BHP',), ('VALE',), ('HG','SCO'), 'copper_vs_iron'),
+    'cu2_vs_i2': (('FCX',), ('BHP',), ('HG','SCO'), 'copper_vs_iron'),
+    'al_vs_ni': (('RIO',), ('VALE',), ('LME_AH','LME_NI'), 'aluminum_vs_nickel'),
     'fcx_vs_aa': (('FCX',), ('AA',), ('LME_CA','LME_AH'), 'copper_vs_aluminum'),
     'fcx_vs_bhp': (('FCX',), ('BHP',), ('HG','SCO'), 'copper_vs_iron'),
     'fcx_vs_rio': (('FCX',), ('RIO',), ('HG','SCO'), 'copper_vs_iron'),

@@ -22,6 +22,9 @@ CL_V43_SHIPPING_VETO_CONFIG = CL_V42_SHIPPING_VETO_CONFIG
 
 CL_V43_RISK_REDUCTION_DATE = "2026-10-23"
 CL_V43_CHEMICAL_PAUSE_REFINER_CUT_DATE = "2026-10-28"
+CL_V43_REFINER_CHEMICAL_FOCUS_DATE = "2026-11-23"
+CL_V43_REFINER_CURVE_PAUSE_DATE = "2026-11-25"
+CL_V43_CRP_EFFECTIVE_DATE = "2026-11-30"
 
 
 def live_config_for_target(config, target_date):
@@ -78,4 +81,22 @@ def live_config_for_target(config, target_date):
     if pd.Timestamp(target_date) >= pd.Timestamp('2026-11-09'):
         for name, weight in {'chemical':.15, 'shipping':.10, 'services':.10}.items():
             out[name] = replace(out[name], weight=weight)
+    if pd.Timestamp(target_date) >= pd.Timestamp(CL_V43_REFINER_CHEMICAL_FOCUS_DATE):
+        # Operator-approved focus: retain chemical/refiner families and CRO
+        # sleeves; released allocations remain cash, with no normalization.
+        weights = {
+            'chemical': .15, 'shipping': 0., 'refiner': .03,
+            'refiner_slow': .08, 'psx_ref': 0., 'services': 0.,
+            'metals': 0., 'bwt': 0., 'fuel': 0., 'cro': .20,
+            're_c03': .10,
+        }
+        for name, weight in weights.items():
+            if name in out:
+                out[name] = replace(out[name], weight=weight)
+    if pd.Timestamp(target_date) >= pd.Timestamp(CL_V43_REFINER_CURVE_PAUSE_DATE):
+        for name in ('refiner', 'refiner_slow'):
+            out[name] = replace(out[name], weight=0.)
+    if pd.Timestamp(target_date) >= pd.Timestamp(CL_V43_CRP_EFFECTIVE_DATE):
+        from comm_ls.cl_crp import CRP_CONFIG
+        out['crp'] = CRP_CONFIG
     return out

@@ -67,6 +67,15 @@ def strategy_notes(target_date, *, cro_enabled=False, agri_aum=None,
             '- CURRENT FINAL CL from 2026-11-09: operator chemical20->15%, services20->10%, shipping STAYS10% (initial20% package superseded before execution); refiner3/slow8/bwt2/CRO20/re_c03 10% unchanged. Nominal budget78%, no normalization. AUM and legacy DAILY beta unchanged.',
             '- Rules unchanged: chemical hold2 and L/PP exits; slow HO m1 gate carry_data_2; CRO half-balance SPY-only, re_c03 SPY+XLE. Track allocation migration separately from signal changes. See docs/cl_reweight_2026-11-09.md.',
         ]
+    if day >= pd.Timestamp('2026-11-23'):
+        lines += [
+            '- CL focus weights effective 2026-11-23: chemical15/shipping0/refiner3/re_slow8/psx_ref0/services0/metals0/bwt0/fuel0/CRO20/re_c03 10%. Nominal56%; released allocation remains cash, no renormalization. AUM, signal rules, execution policy, and legacy DAILY beta unchanged.',
+            '- This is an allocation focus on chemical/refiner-related sleeves, not activation of the separate research-only REFINERY_CRACK strategy. Recompute hedges and net shared ticker ownership from actual fills; track allocation migration separately.',
+        ]
+    if day >= pd.Timestamp('2026-11-25'):
+        lines.append('- CURRENT CL from 2026-11-25: refiner and refiner_slow (re_slow) temporarily paused at 0%. Chemical15/CRO20/re_c03 10% remain, 45% nominal budget, no renormalization or automatic restoration. Net shared stock positions and recompute hedges.')
+    if day >= pd.Timestamp('2026-11-30'):
+        lines.append('- CURRENT CL from 2026-11-30: add CRP-03 at 5%; CRC stays off. Chemical15/CRO20/re_c03 10% unchanged, 50% nominal budget. CRP uses June crack_03 and CO carry, lagged 252-session pair beta, two-session smoothing and next-session stock targets. SPY-only residual convention; legacy daily ETF beta remains the live method. Review netted whole-share and partial-fill exposures before execution.')
     if cro_enabled and pd.Timestamp('2026-10-06') <= day < pd.Timestamp('2026-11-02'):
         lines += [
             '- CRO (crack refiner-only) added effective 2026-10-06: 10% allocation from unused CL capacity. CL AUM remains $15,000; existing sleeve weights are NOT reduced or renormalized.',
