@@ -11,6 +11,8 @@ __all__ = [
     "calc_pos_with_future",
     "calc_pnl",
     "calc_stats",
+    "rolling_betas",
+    "save_sim_results",
 ]
 
 _REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -254,3 +256,35 @@ def rolling_betas(
 
     out["beta_observations"] = np.minimum(np.arange(1, len(data) + 1), window)
     return out.reindex(stock.index, method="ffill").shift(lag)
+
+
+def save_sim_results(
+    name: str,
+    sim_dir: Path | str,
+    sig: pd.DataFrame,
+    pos: pd.DataFrame,
+    pnl: pd.DataFrame,
+    net: pd.DataFrame,
+    *,
+    decimals: int | None = None,
+) -> Path:
+    """Save per-sleeve backtest CSVs and return the output directory."""
+    slug = "-".join(name.strip().lower().split())
+    if slug in {"", ".", ".."} or "/" in slug or "\\" in slug:
+        raise ValueError("name must be a nonempty sleeve name, not a path")
+    if decimals is not None and decimals < 0:
+        raise ValueError("decimals must be nonnegative")
+
+    sleeve_dir = Path(sim_dir).expanduser().resolve() / slug
+    sleeve_dir.mkdir(parents=True, exist_ok=True)
+
+    float_format = None if decimals is None else f"%.{decimals}f"
+    for filename, frame in (
+        ("sig.csv", sig),
+        ("pos.csv", pos),
+        ("pnl.csv", pnl),
+        ("net.csv", net),
+    ):
+        frame.to_csv(sleeve_dir / filename, index=True, float_format=float_format)
+
+    return sleeve_dir
